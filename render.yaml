@@ -1,0 +1,23 @@
+services:
+  - type: web
+    runtime: docker
+    name: escola-familia-api
+    plan: free
+    region: virginia
+    branch: main
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /health
+    autoDeployTrigger: checksPass
+    envVars:
+      - key: DATABASE_URL
+        fromDatabase:
+          name: escola-familia-db
+          property: connectionString
+
+databases:
+  - name: escola-familia-db
+    plan: free
+    postgresMajorVersion: "18"
+    databaseName: escola_familia
+    user: escola
+    region: virginia

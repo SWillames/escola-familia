@@ -38,6 +38,16 @@ Para parar: `docker compose down`.
 
 A documentação interativa da API fica em http://127.0.0.1:8000/docs.
 
+## Deploy
+
+O deploy é automático: cada merge na `main` com o CI verde é publicado no
+[Render](https://render.com), conforme o arquivo `render.yaml`.
+
+- API: https://escola-familia-api.onrender.com/docs
+
+O plano gratuito desliga a API depois de 15 minutos sem acesso. A primeira
+requisição depois disso demora cerca de um minuto.
+
 ## Testes e qualidade de código
 
 ```bash

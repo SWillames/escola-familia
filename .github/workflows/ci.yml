@@ -32,3 +32,12 @@ jobs:
 
       - name: Testes
         run: uv run pytest
+  imagem:
+    name: Build da imagem Docker
+    runs-on: ubuntu-latest
+    steps:
+      - name: Baixar o código
+        uses: actions/checkout@v6
+
+      - name: Montar a imagem
+        run: docker build -t escola-familia .
