@@ -1,0 +1,54 @@
+@startuml
+left to right direction
+actor "Gestão" as G
+actor "Professor" as P
+actor "Secretaria" as S
+actor "Responsável" as R
+
+rectangle "Sistema escola-família" {
+  usecase "Fazer login" as UC0
+  usecase "Cadastrar turmas" as UC1
+  usecase "Cadastrar alunos" as UC2
+  usecase "Cadastrar usuários" as UC3
+  usecase "Vincular responsáveis" as UC4
+  usecase "Gerir tipos de ocorrência" as UC5
+  usecase "Registrar ocorrência" as UC6
+  usecase "Ver todas as turmas" as UC7
+  usecase "Responder mensagens" as UC8
+  usecase "Ver suas turmas" as UC9
+  usecase "Ver histórico do aluno" as UC10
+  usecase "Ver seus filhos" as UC11
+  usecase "Ver linha do tempo" as UC12
+  usecase "Marcar como ciente" as UC13
+  usecase "Enviar mensagem" as UC14
+  usecase "Comentar ocorrência" as UC15
+}
+
+G --> UC0
+G --> UC1
+G --> UC2
+G --> UC3
+G --> UC4
+G --> UC5
+G --> UC6
+G --> UC7
+G --> UC8
+
+P --> UC0
+P --> UC9
+P --> UC6
+P --> UC10
+P --> UC8
+
+S --> UC0
+S --> UC6
+S --> UC10
+S --> UC8
+
+R --> UC0
+R --> UC11
+R --> UC12
+R --> UC13
+R --> UC14
+R --> UC15
+@enduml
