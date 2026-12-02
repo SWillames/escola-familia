@@ -24,6 +24,18 @@ uv sync
 uv run fastapi dev app/main.py
 ```
 
+## Como rodar com Docker
+
+Pré-requisito: Docker com o plugin Compose.
+
+```bash
+cp .env.example .env
+docker compose up --build
+```
+
+A API fica em http://127.0.0.1:8000/docs e o PostgreSQL em `localhost:5432`.
+Para parar: `docker compose down`.
+
 A documentação interativa da API fica em http://127.0.0.1:8000/docs.
 
 ## Testes e qualidade de código
