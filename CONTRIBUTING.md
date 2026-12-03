@@ -14,13 +14,17 @@ uv sync
 cp .env.example .env
 ```
 
-3. Suba o banco e confira se está tudo certo:
+3. Suba o banco, aplique as migrações e confira se está tudo certo:
 
 ```bash
-docker compose up -d db
+docker compose up -d --wait db
 uv run alembic upgrade head
 uv run pytest
 ```
+
+O `--wait` faz o comando esperar o banco ficar pronto antes de devolver o
+terminal. Sem ele, o Alembic pode tentar conectar num banco que ainda está
+inicializando.
 
 ### Sem Docker
 
@@ -56,7 +60,8 @@ entra por pull request (PR), com o CI verde.
 3. Faça as alterações e commits pequenos.
 4. Antes de enviar, rode as verificações:
    ```bash
-   docker compose up -d db
+   docker compose up -d --wait db
+   uv run alembic upgrade head
    uv run ruff format .
    uv run ruff check .
    uv run pytest
@@ -72,20 +77,6 @@ entra por pull request (PR), com o CI verde.
    git pull
    git branch -d feat/cadastro-de-turmas
    ```
-
-## Nome das branches
-
-Formato `tipo/descricao-curta`, em minúsculas e com hífens:
-
-| Tipo | Quando usar | Exemplo |
-|---|---|---|
-| `feat/` | Nova funcionalidade | `feat/registro-de-ocorrencia` |
-| `fix/` | Correção de erro | `fix/validacao-data-suspensao` |
-| `docs/` | Documentação | `docs/diagrama-de-classes` |
-| `test/` | Apenas testes | `test/regras-de-acesso` |
-| `refactor/` | Melhoria de código sem mudar comportamento | `refactor/separar-schemas` |
-| `ci/` | Automação e deploy | `ci/deploy-render` |
-| `chore/` | Manutenção (dependências, configuração) | `chore/atualizar-fastapi` |
 
 ## Mudanças no banco (migrações)
 
@@ -114,6 +105,20 @@ Regras:
 - Migração que já está na `main` não é editada. Para corrigir, crie outra.
 - Dados (seeds) ficam em migrações separadas das mudanças de estrutura.
 
+## Nome das branches
+
+Formato `tipo/descricao-curta`, em minúsculas e com hífens:
+
+| Tipo | Quando usar | Exemplo |
+|---|---|---|
+| `feat/` | Nova funcionalidade | `feat/registro-de-ocorrencia` |
+| `fix/` | Correção de erro | `fix/validacao-data-suspensao` |
+| `docs/` | Documentação | `docs/diagrama-de-classes` |
+| `test/` | Apenas testes | `test/regras-de-acesso` |
+| `refactor/` | Melhoria de código sem mudar comportamento | `refactor/separar-schemas` |
+| `ci/` | Automação e deploy | `ci/deploy-render` |
+| `chore/` | Manutenção (dependências, configuração) | `chore/atualizar-fastapi` |
+
 ## Mensagens de commit
 
 Formato `tipo: descrição no imperativo`, com os mesmos tipos das branches:
@@ -129,6 +134,7 @@ docs: atualiza diagrama de casos de uso
 - Um PR resolve **um** assunto. PRs pequenos são revisados mais rápido.
 - Nunca faça commit do arquivo `.env` (ele guarda senhas).
 - Dependência nova é adicionada com `uv add`, e o `uv.lock` vai junto no commit.
+- Mudou o `Dockerfile` ou as dependências? Use `docker compose up --build`.
 - Mudou um comportamento? Atualize ou crie o teste correspondente.
 - Mudou algo que está documentado? Atualize a documentação no mesmo PR.
 
