@@ -71,6 +71,17 @@ Os testes usam um banco separado (o nome do banco da `DATABASE_URL` com
 `_test` no final), criado e migrado automaticamente. Cada teste roda numa
 transação desfeita no final, então o banco de desenvolvimento nunca é alterado.
 
+## Dados de demonstração
+
+Para carregar turmas, alunos e ocorrências **fictícios** (usados na feira):
+
+```bash
+uv run python -m scripts.dados_demo
+```
+
+O script não faz nada se os dados já existirem. Ele não é uma migração de
+propósito: dados fictícios não devem ir para o banco de uso real da escola.
+
 ## Deploy
 
 O deploy é automático: cada merge na `main` com o CI verde é publicado no
