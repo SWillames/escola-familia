@@ -12,6 +12,25 @@ jobs:
   qualidade:
     name: Lint e testes
     runs-on: ubuntu-latest
+
+    services:
+      postgres:
+        image: postgres:18
+        env:
+          POSTGRES_USER: escola
+          POSTGRES_PASSWORD: escola
+          POSTGRES_DB: escola_familia
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U escola -d escola_familia"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 5
+
+    env:
+      DATABASE_URL: postgresql+psycopg://escola:escola@localhost:5432/escola_familia
+
     steps:
       - name: Baixar o código
         uses: actions/checkout@v6
@@ -32,6 +51,7 @@ jobs:
 
       - name: Testes
         run: uv run pytest
+
   imagem:
     name: Build da imagem Docker
     runs-on: ubuntu-latest
