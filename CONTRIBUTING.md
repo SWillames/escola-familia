@@ -32,7 +32,7 @@ Se não for possível usar o Docker, instale o PostgreSQL 18 direto no sistema
 e crie o usuário e o banco esperados pelo `.env`:
 
 ```sql
-CREATE USER escola WITH PASSWORD 'escola';
+CREATE USER escola WITH PASSWORD 'escola' CREATEDB;
 CREATE DATABASE escola_familia OWNER escola;
 ```
 

@@ -53,11 +53,10 @@ Compose reaproveita a imagem antiga.
 
 ## Testes e qualidade de código
 
-Os testes precisam do PostgreSQL rodando e com as migrações aplicadas:
+Os testes precisam do PostgreSQL rodando:
 
 ```bash
 docker compose up -d --wait db
-uv run alembic upgrade head
 ```
 
 Depois:
@@ -67,6 +66,10 @@ uv run pytest              # testes
 uv run ruff check .        # lint
 uv run ruff format .       # formatação
 ```
+
+Os testes usam um banco separado (o nome do banco da `DATABASE_URL` com
+`_test` no final), criado e migrado automaticamente. Cada teste roda numa
+transação desfeita no final, então o banco de desenvolvimento nunca é alterado.
 
 ## Deploy
 
