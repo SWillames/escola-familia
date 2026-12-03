@@ -25,7 +25,7 @@ Pré-requisitos: [uv](https://docs.astral.sh/uv/) e Docker (para o banco).
 ```bash
 uv sync
 cp .env.example .env
-docker compose up -d db
+docker compose up -d --wait db
 uv run alembic upgrade head
 uv run fastapi dev app/main.py
 ```
@@ -46,10 +46,21 @@ docker compose up --build
 A API fica em http://127.0.0.1:8000/docs e o PostgreSQL em `localhost:5432`.
 Para parar: `docker compose down`.
 
+As migrações do banco são aplicadas automaticamente quando a API inicia.
+
+Use `--build` sempre que o `Dockerfile` ou as dependências mudarem. Sem ele, o
+Compose reaproveita a imagem antiga.
+
 ## Testes e qualidade de código
 
-Os testes precisam do PostgreSQL rodando e com as migrações aplicadas
-(`docker compose up -d db` e `uv run alembic upgrade head`).
+Os testes precisam do PostgreSQL rodando e com as migrações aplicadas:
+
+```bash
+docker compose up -d --wait db
+uv run alembic upgrade head
+```
+
+Depois:
 
 ```bash
 uv run pytest              # testes
@@ -66,6 +77,11 @@ O deploy é automático: cada merge na `main` com o CI verde é publicado no
 
 O plano gratuito desliga a API depois de 15 minutos sem acesso. A primeira
 requisição depois disso demora cerca de um minuto.
+
+Sempre que a API inicia (a cada deploy e quando acorda depois de ficar
+parada), ela aplica as migrações pendentes (`alembic upgrade head`). Se uma
+migração falhar, a API não sobe, o Render recusa o deploy e a versão anterior
+continua no ar.
 
 ## Documentação
 
