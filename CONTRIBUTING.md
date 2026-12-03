@@ -2,14 +2,41 @@
 
 ## Preparar o ambiente
 
-1. Instale o [uv](https://docs.astral.sh/uv/).
+1. Instale o [uv](https://docs.astral.sh/uv/) e o Docker (com o plugin Compose).
+   No Windows, instale também o [Git for Windows](https://git-scm.com/) e use o
+   **Git Bash** para rodar os comandos deste guia.
 2. Clone o repositório e instale as dependências:
 
 ```bash
-git clone git@github.com:SEU-USUARIO/escola-familia.git
+git clone git@github.com:SWillames/escola-familia.git
 cd escola-familia
 uv sync
+cp .env.example .env
 ```
+
+3. Suba o banco e confira se está tudo certo:
+
+```bash
+docker compose up -d db
+uv run pytest
+```
+
+### Sem Docker
+
+Se não for possível usar o Docker, instale o PostgreSQL 18 direto no sistema
+e crie o usuário e o banco esperados pelo `.env`:
+
+```sql
+CREATE USER escola WITH PASSWORD 'escola';
+CREATE DATABASE escola_familia OWNER escola;
+```
+
+No Fedora, é preciso também liberar o login com senha: em
+`/var/lib/pgsql/data/pg_hba.conf`, troque `ident` por `scram-sha-256` nas
+linhas `host` e reinicie com `sudo systemctl restart postgresql`.
+
+Não rode o PostgreSQL instalado e o do Docker ao mesmo tempo: os dois usam a
+porta 5432.
 
 ## Fluxo de trabalho
 
@@ -28,6 +55,7 @@ entra por pull request (PR), com o CI verde.
 3. Faça as alterações e commits pequenos.
 4. Antes de enviar, rode as verificações:
    ```bash
+   docker compose up -d db
    uv run ruff format .
    uv run ruff check .
    uv run pytest
