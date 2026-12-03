@@ -1,16 +1,14 @@
-from typing import Annotated
-
-from fastapi import Depends, FastAPI
+from fastapi import FastAPI
 from fastapi.responses import JSONResponse, RedirectResponse
 from sqlalchemy import text
 from sqlalchemy.exc import SQLAlchemyError
-from sqlalchemy.orm import Session
 
-from app.db.session import get_session
+from app.db.session import SessionDep
+from app.routers import escola
 
 app = FastAPI(title="Sistema Escola-Família", version="0.1.0")
 
-SessionDep = Annotated[Session, Depends(get_session)]
+app.include_router(escola.router)
 
 
 @app.get("/", include_in_schema=False)
