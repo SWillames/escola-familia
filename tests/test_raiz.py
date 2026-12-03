@@ -5,8 +5,14 @@ from app.main import app
 client = TestClient(app)
 
 
-def test_raiz_redireciona_para_docs():
-    resposta = client.get("/", follow_redirects=False)
+def test_raiz_mostra_a_pagina_inicial():
+    resposta = client.get("/")
 
-    assert resposta.status_code == 307
-    assert resposta.headers["location"] == "/docs"
+    assert resposta.status_code == 200
+    assert "text/html" in resposta.headers["content-type"]
+    assert "Sistema Escola-Família" in resposta.text
+
+
+def test_arquivos_estaticos_sao_servidos():
+    assert client.get("/static/app.js").status_code == 200
+    assert client.get("/static/estilo.css").status_code == 200

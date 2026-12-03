@@ -6,7 +6,7 @@ from app.models import Aluno, TipoOcorrencia, Turma
 
 @pytest.fixture
 def aluno(sessao):
-    turma = Turma(nome="9º Ano Teste", ano=9)
+    turma = Turma(nome="1º Ano Teste", ano=1)
     sessao.add(turma)
     sessao.flush()
     aluno = Aluno(nome="Aluno Teste", matricula="T0001", turma_id=turma.id)
