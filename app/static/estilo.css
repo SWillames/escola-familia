@@ -1,0 +1,128 @@
+* { box-sizing: border-box; }
+
+/* Garante que o atributo hidden esconda mesmo elementos com display definido no CSS */
+[hidden] { display: none !important; }
+
+body {
+  margin: 0;
+  font-family: system-ui, sans-serif;
+  font-size: 18px;
+  line-height: 1.4;
+  color: #1f2933;
+  background: #f5f7fa;
+}
+
+header { background: #1e3a5f; color: #fff; padding: 1rem 2rem; }
+header h1 { margin: 0; }
+header p { margin: 0.25rem 0 0; opacity: 0.9; }
+
+main {
+  display: grid;
+  grid-template-columns: 320px 1fr;
+  gap: 2rem;
+  padding: 2rem;
+  max-width: 1200px;
+  margin: 0 auto;
+  align-items: start;
+}
+
+section {
+  background: #fff;
+  border-radius: 12px;
+  padding: 1.5rem;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+}
+
+/* No computador, a lista de turmas acompanha a rolagem */
+#painel-turmas { position: sticky; top: 1rem; }
+
+h2, h3 { margin-top: 0; }
+
+select, input, textarea, button {
+  font: inherit;
+  width: 100%;
+  min-height: 44px;
+  padding: 0.5rem;
+  margin-top: 0.25rem;
+  border: 1px solid #cbd2d9;
+  border-radius: 8px;
+  background: #fff;
+}
+
+label { display: block; margin-bottom: 0.75rem; }
+
+.lado-a-lado { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; }
+
+#alunos { list-style: none; padding: 0; margin: 1rem 0 0; }
+#alunos li + li { margin-top: 0.5rem; }
+#alunos button {
+  text-align: left;
+  background: #eef2f7;
+  border-color: transparent;
+  cursor: pointer;
+}
+#alunos button:hover { background: #dbe6f3; }
+#alunos button.ativo { border-color: #1e3a5f; background: #dbe6f3; font-weight: 600; }
+
+form {
+  background: #f8fafc;
+  border: 1px solid #e4e7eb;
+  border-radius: 12px;
+  padding: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+button[type="submit"] {
+  background: #1e3a5f;
+  color: #fff;
+  border: none;
+  cursor: pointer;
+  font-weight: 600;
+}
+button[type="submit"]:disabled { opacity: 0.6; cursor: wait; }
+
+#erro { color: #b42318; margin-bottom: 0; }
+
+#linha-do-tempo { list-style: none; padding: 0; margin: 0; }
+
+.cartao {
+  border-left: 6px solid #9aa5b1;
+  background: #fff;
+  border-radius: 8px;
+  padding: 0.75rem 1rem;
+  margin-bottom: 0.75rem;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
+}
+.cartao.urgente { border-left-color: #d64545; }
+.cartao.positivo { border-left-color: #2f9e44; }
+.cartao p { margin: 0.25rem 0; overflow-wrap: anywhere; }
+
+.detalhes { color: #616e7c; font-size: 0.9rem; }
+.vazio { color: #616e7c; }
+
+.selo {
+  background: #d64545;
+  color: #fff;
+  font-size: 0.75rem;
+  padding: 0.1rem 0.5rem;
+  border-radius: 999px;
+  margin-left: 0.5rem;
+  vertical-align: middle;
+}
+
+footer { text-align: center; padding: 1rem 1rem 2rem; }
+
+/* Celular e telas estreitas */
+@media (max-width: 800px) {
+  main { grid-template-columns: 1fr; gap: 1rem; padding: 1rem; }
+  header { padding: 1rem; }
+  header h1 { font-size: 1.4rem; }
+  section { padding: 1rem; }
+  #painel-turmas { position: static; }
+  #conteudo-aluno { scroll-margin-top: 1rem; }
+}
+
+/* Em telas muito estreitas, as datas ficam uma embaixo da outra */
+@media (max-width: 400px) {
+  .lado-a-lado { grid-template-columns: 1fr; }
+}

@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#1e3a5f">
+  <title>Sistema Escola-Família</title>
+  <link rel="stylesheet" href="/static/estilo.css">
+</head>
+<body>
+  <header>
+    <h1>Sistema Escola-Família</h1>
+    <p>Acompanhamento de ocorrências dos alunos · <strong>dados fictícios para demonstração</strong></p>
+  </header>
+
+  <main>
+    <section id="painel-turmas">
+      <h2>Turmas</h2>
+      <select id="turmas" aria-label="Turma"><option value="">Carregando…</option></select>
+      <ul id="alunos"></ul>
+    </section>
+
+    <section id="painel-aluno">
+      <p id="aviso">Escolha uma turma e um aluno.</p>
+
+      <div id="conteudo-aluno" hidden>
+        <h2 id="nome-aluno"></h2>
+
+        <form id="form-ocorrencia">
+          <h3>Registrar ocorrência</h3>
+          <label>Tipo <select id="tipo" required></select></label>
+          <label>Momento
+            <select id="momento" required>
+              <option value="ENTRADA">Entrada</option>
+              <option value="AULA">Aula</option>
+              <option value="INTERVALO">Intervalo</option>
+              <option value="ALMOCO">Almoço</option>
+              <option value="SAIDA">Saída</option>
+            </select>
+          </label>
+          <label id="campo-disciplina">Disciplina <input id="disciplina" maxlength="50"></label>
+          <div id="campos-periodo" class="lado-a-lado" hidden>
+            <label>Início <input id="data-inicio" type="date"></label>
+            <label>Fim <input id="data-fim" type="date"></label>
+          </div>
+          <label>Descrição <textarea id="descricao" rows="3" minlength="3" required></textarea></label>
+          <label>Registrado por <input id="registrado-por" minlength="3" required></label>
+          <button type="submit">Registrar</button>
+          <p id="erro" role="alert"></p>
+        </form>
+
+        <h3>Linha do tempo</h3>
+        <ol id="linha-do-tempo"></ol>
+      </div>
+    </section>
+  </main>
+
+  <footer><a href="/docs">Documentação da API</a></footer>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
