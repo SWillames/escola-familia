@@ -4,10 +4,8 @@ from sqlalchemy.exc import OperationalError
 from app.db.session import get_session
 from app.main import app
 
-client = TestClient(app)
 
-
-def test_health_retorna_ok_com_banco():
+def test_health_retorna_ok_com_banco(client):
     resposta = client.get("/health")
 
     assert resposta.status_code == 200
@@ -22,7 +20,7 @@ class SessaoSemBanco:
 def test_health_retorna_503_sem_banco():
     app.dependency_overrides[get_session] = lambda: SessaoSemBanco()
     try:
-        resposta = client.get("/health")
+        resposta = TestClient(app).get("/health")
     finally:
         app.dependency_overrides.clear()
 
