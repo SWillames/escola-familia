@@ -49,6 +49,12 @@ jobs:
       - name: Formatação
         run: uv run ruff format --check .
 
+      - name: Migrações (ida e volta)
+        run: |
+          uv run alembic upgrade head
+          uv run alembic downgrade base
+          uv run alembic upgrade head
+
       - name: Testes
         run: uv run pytest
 

@@ -18,6 +18,7 @@ cp .env.example .env
 
 ```bash
 docker compose up -d db
+uv run alembic upgrade head
 uv run pytest
 ```
 
@@ -85,6 +86,33 @@ Formato `tipo/descricao-curta`, em minúsculas e com hífens:
 | `refactor/` | Melhoria de código sem mudar comportamento | `refactor/separar-schemas` |
 | `ci/` | Automação e deploy | `ci/deploy-render` |
 | `chore/` | Manutenção (dependências, configuração) | `chore/atualizar-fastapi` |
+
+## Mudanças no banco (migrações)
+
+Toda mudança na estrutura do banco é feita por migração, com o Alembic:
+
+1. Altere ou crie o modelo em `app/models/` (e importe modelos novos em
+   `app/models/__init__.py`).
+2. Gere a migração:
+   ```bash
+   uv run alembic revision --autogenerate -m "descreve a mudança"
+   ```
+3. **Leia o arquivo gerado** em `migrations/versions/`. O autogenerate é um
+   rascunho: ele não detecta tudo, e uma troca de nome de coluna aparece como
+   "apagar e criar", o que perde dados.
+4. Aplique e teste a volta:
+   ```bash
+   uv run alembic upgrade head
+   uv run alembic downgrade -1
+   uv run alembic upgrade head
+   ```
+
+Regras:
+
+- Migração nunca importa modelos de `app/models/`: descreva a tabela com
+  `sa.table(...)` dentro da própria migração.
+- Migração que já está na `main` não é editada. Para corrigir, crie outra.
+- Dados (seeds) ficam em migrações separadas das mudanças de estrutura.
 
 ## Mensagens de commit
 

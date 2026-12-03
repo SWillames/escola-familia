@@ -26,6 +26,7 @@ Pré-requisitos: [uv](https://docs.astral.sh/uv/) e Docker (para o banco).
 uv sync
 cp .env.example .env
 docker compose up -d db
+uv run alembic upgrade head
 uv run fastapi dev app/main.py
 ```
 
@@ -47,7 +48,8 @@ Para parar: `docker compose down`.
 
 ## Testes e qualidade de código
 
-Os testes precisam do PostgreSQL rodando (`docker compose up -d db`).
+Os testes precisam do PostgreSQL rodando e com as migrações aplicadas
+(`docker compose up -d db` e `uv run alembic upgrade head`).
 
 ```bash
 uv run pytest              # testes
