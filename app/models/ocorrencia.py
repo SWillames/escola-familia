@@ -31,9 +31,7 @@ class Ocorrencia(Base):
     registrado_por: Mapped[str] = mapped_column(String(100))
 
     tipo: Mapped[TipoOcorrencia] = relationship(lazy="joined")
-    comentarios: Mapped[list[Comentario]] = relationship(
-        order_by="Comentario.id", lazy="selectin"
-    )
+    comentarios: Mapped[list[Comentario]] = relationship(order_by="Comentario.id", lazy="selectin")
 
 
 class Comentario(Base):
