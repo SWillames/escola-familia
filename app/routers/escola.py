@@ -3,9 +3,11 @@ from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from app.db.session import SessionDep
-from app.models import Aluno, Ocorrencia, TipoOcorrencia, Turma
+from app.models import Aluno, Comentario, Ocorrencia, TipoOcorrencia, Turma
 from app.schemas import (
     AlunoLeitura,
+    ComentarioCriacao,
+    ComentarioLeitura,
     OcorrenciaCriacao,
     OcorrenciaLeitura,
     TipoOcorrenciaLeitura,
@@ -88,3 +90,20 @@ def registrar_ocorrencia(aluno_id: int, dados: OcorrenciaCriacao, sessao: Sessio
     sessao.commit()
     sessao.refresh(ocorrencia)
     return ocorrencia
+
+
+@router.post(
+    "/ocorrencias/{ocorrencia_id}/comentarios",
+    response_model=ComentarioLeitura,
+    status_code=status.HTTP_201_CREATED,
+    tags=["comentários"],
+)
+def comentar_ocorrencia(ocorrencia_id: int, dados: ComentarioCriacao, sessao: SessionDep):
+    if sessao.get(Ocorrencia, ocorrencia_id) is None:
+        raise HTTPException(status.HTTP_404_NOT_FOUND, "Ocorrência não encontrada")
+
+    comentario = Comentario(ocorrencia_id=ocorrencia_id, **dados.model_dump())
+    sessao.add(comentario)
+    sessao.commit()
+    sessao.refresh(comentario)
+    return comentario

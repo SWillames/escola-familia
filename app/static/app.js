@@ -98,6 +98,54 @@ function classeDoCartao(tipo) {
   return "";
 }
 
+function montarComentarios(ocorrencia) {
+  const area = elemento("div", undefined, "comentarios");
+
+  for (const comentario of ocorrencia.comentarios) {
+    const item = elemento("div", undefined, "comentario");
+    item.append(
+      elemento("p", `${comentario.autor} · ${formatarDataHora(comentario.data_hora)}`, "detalhes"),
+    );
+    item.append(elemento("p", comentario.texto));
+    area.append(item);
+  }
+
+  const form = elemento("form", undefined, "form-comentario");
+  const autor = elemento("input");
+  autor.placeholder = "Seu nome (ex.: Mãe do Gabriel)";
+  autor.required = true;
+  autor.minLength = 3;
+  autor.maxLength = 100;
+  const texto = elemento("textarea");
+  texto.placeholder = "Escreva um comentário para a escola";
+  texto.rows = 2;
+  texto.required = true;
+  texto.maxLength = 1000;
+  const botao = elemento("button", "Comentar");
+  botao.type = "submit";
+  const erro = elemento("p", "", "erro-comentario");
+  form.append(autor, texto, botao, erro);
+
+  form.addEventListener("submit", async (evento) => {
+    evento.preventDefault();
+    erro.textContent = "";
+    botao.disabled = true;
+    try {
+      await api(`/ocorrencias/${ocorrencia.id}/comentarios`, {
+        method: "POST",
+        body: JSON.stringify({ autor: autor.value.trim(), texto: texto.value.trim() }),
+      });
+      await carregarLinhaDoTempo();
+    } catch (falha) {
+      erro.textContent = falha.message;
+      botao.disabled = false;
+    }
+  });
+
+  area.append(form);
+  return area;
+}
+
 async function carregarLinhaDoTempo() {
   const lista = $("linha-do-tempo");
   const ocorrencias = await api(`/alunos/${estado.alunoId}/ocorrencias`);

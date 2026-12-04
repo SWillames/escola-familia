@@ -107,3 +107,49 @@ def test_aluno_inexistente_retorna_404(client, sessao):
     )
 
     assert resposta.status_code == 404
+
+
+def registrar(client, sessao, aluno):
+    resposta = client.post(
+        f"/alunos/{aluno.id}/ocorrencias",
+        json=dados_ocorrencia(sessao, "Chegou atrasado", momento="ENTRADA"),
+    )
+    return resposta.json()["id"]
+
+
+def test_comentario_aparece_na_linha_do_tempo(client, sessao, aluno):
+    ocorrencia_id = registrar(client, sessao, aluno)
+
+    resposta = client.post(
+        f"/ocorrencias/{ocorrencia_id}/comentarios",
+        json={"autor": "Mãe do aluno", "texto": "Ele perdeu o ônibus, vou conversar com ele."},
+    )
+    assert resposta.status_code == 201
+
+    linha = client.get(f"/alunos/{aluno.id}/ocorrencias").json()
+    assert [c["autor"] for c in linha[0]["comentarios"]] == ["Mãe do aluno"]
+
+
+def test_ocorrencia_nova_comeca_sem_comentarios(client, sessao, aluno):
+    registrar(client, sessao, aluno)
+
+    linha = client.get(f"/alunos/{aluno.id}/ocorrencias").json()
+    assert linha[0]["comentarios"] == []
+
+
+def test_comentario_em_ocorrencia_inexistente_retorna_404(client):
+    resposta = client.post(
+        "/ocorrencias/999999/comentarios",
+        json={"autor": "Mãe do aluno", "texto": "Olá"},
+    )
+    assert resposta.status_code == 404
+
+
+def test_comentario_vazio_e_recusado(client, sessao, aluno):
+    ocorrencia_id = registrar(client, sessao, aluno)
+
+    resposta = client.post(
+        f"/ocorrencias/{ocorrencia_id}/comentarios",
+        json={"autor": "Mãe do aluno", "texto": ""},
+    )
+    assert resposta.status_code == 422
