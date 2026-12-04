@@ -174,6 +174,9 @@ async function carregarLinhaDoTempo() {
 
     cartao.append(elemento("p", ocorrencia.descricao));
     cartao.append(elemento("p", `Registrado por ${ocorrencia.registrado_por}`, "detalhes"));
+    cartao.append(montarComentarios(ocorrencia));
+    cartao.addEventListener("click", (evento) => alternarFormulario(evento, cartao));
+
     lista.append(cartao);
   }
 }
