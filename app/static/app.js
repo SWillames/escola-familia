@@ -142,22 +142,8 @@ function montarComentarios(ocorrencia) {
     }
   });
 
-  form.hidden = true;
-  const dica = elemento("p", "Toque na ocorrência para o responsável responder", "dica");
-  area.append(dica, form);
+  area.append(form);
   return area;
-}
-
-function alternarFormulario(evento, cartao) {
-  if (evento.target.closest("form")) return;
-
-  const form = cartao.querySelector(".form-comentario");
-  const dica = cartao.querySelector(".dica");
-  form.hidden = !form.hidden;
-  dica.hidden = !form.hidden;
-  cartao.classList.toggle("aberto", !form.hidden);
-
-  if (!form.hidden) form.querySelector("input").focus();
 }
 
 async function carregarLinhaDoTempo() {
